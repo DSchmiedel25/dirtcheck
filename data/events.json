@@ -54,13 +54,11 @@
       "times": {
         "pits": "10:00",
         "gates": "11:00",
-        "hotlaps": "18:00",
         "race": "13:00"
       },
       "timeSource": {
         "pits": "published",
         "gates": "published",
-        "hotlaps": "estimated",
         "race": "published"
       }
     },
@@ -1120,7 +1118,8 @@
         "gates": "published",
         "hotlaps": "estimated",
         "race": "published"
-      }
+      },
+      "result": "rainout"
     },
     {
       "date": "2026-08-08",
@@ -1504,6 +1503,22 @@
         "gates": "estimated",
         "hotlaps": "estimated",
         "race": "estimated"
+      }
+    },
+    {
+      "date": "2027-01-01",
+      "track": "FON",
+      "title": "Chill Factor Enduro",
+      "type": "race",
+      "times": {
+        "pits": "10:00",
+        "gates": "11:00",
+        "race": "13:00"
+      },
+      "timeSource": {
+        "pits": "published",
+        "gates": "published",
+        "race": "published"
       }
     }
   ]
