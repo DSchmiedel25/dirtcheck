@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Builds data/events.json from the 2026 schedule.
+Builds data/events.json from the published track schedules.
 
 Every time field carries a source: "published" (came off the schedule) or
 "estimated" (derived from the track's standard pattern). The app shows
@@ -15,6 +15,7 @@ import json
 # working estimate until Dave confirms at the gate.
 TRACKS = {
     "AS": {
+        "mrp": 3084,
         "name": "Albany-Saratoga Speedway",
         "short": "Albany-Saratoga",
         "lat": 42.98794, "lon": -73.78403,
@@ -22,6 +23,7 @@ TRACKS = {
         "published": ["pits", "gates", "race"],
     },
     "LV": {
+        "mrp": 1837,
         "name": "Lebanon Valley Speedway",
         "short": "Lebanon Valley",
         "lat": 42.49054, "lon": -73.48698,
@@ -29,6 +31,7 @@ TRACKS = {
         "published": ["pits", "gates", "hotlaps", "race"],
     },
     "FON": {
+        "mrp": 1549,
         "name": "Fonda Speedway",
         "short": "Fonda",
         "lat": 42.95252, "lon": -74.36631,
@@ -146,7 +149,14 @@ R = [
     ("2026-09-26", "AS", "Malta Massive Weekend — finale", "race", {}),
 
     ("2026-10-10", "FON", "Versus Monster Trucks Epicenter", "race", {}),
+
+    # https://myracenews.com/2026/11/chill-factor-enduro-opens-fonda-speedway-season-jan-1-2027/
+    ("2027-01-01", "FON", "Chill Factor Enduro", "race",
+     {"pits": "10:00", "gates": "11:00", "race": "13:00"}),
 ]
+
+# Special events with a published schedule that should not inherit track defaults.
+PUBLISHED_TIMES_ONLY = {("2026-01-01", "FON"), ("2027-01-01", "FON")}
 
 FIELDS = ["pits", "gates", "hotlaps", "race"]
 
@@ -168,8 +178,8 @@ def build():
                 if f in override:
                     times[f] = override[f]
                     source[f] = "published"
-                elif kind == "practice":
-                    continue  # practice nights get no defaults; too variable
+                elif kind == "practice" or (date, code) in PUBLISHED_TIMES_ONLY:
+                    continue
                 else:
                     times[f] = t["defaults"][f]
                     source[f] = "published" if f in t["published"] else "estimated"
@@ -195,6 +205,7 @@ def build():
                 "name": v["name"],
                 "short": v["short"],
                 "lat": v["lat"], "lon": v["lon"],
+                "mrp": v["mrp"],
                 "defaults": v["defaults"],
                 "publishesHotLaps": "hotlaps" in v["published"],
             } for k, v in TRACKS.items()
