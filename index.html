@@ -653,8 +653,10 @@ function readWeather(ev, map){
   }
 
   app.innerHTML = html;
+  const years = [...new Set(data.events.map(e => e.date.slice(0, 4)))].sort();
+  const scheduleYears = years.length > 1 ? `${years[0]}–${years.at(-1)}` : (years[0] || data.season);
   document.getElementById("foot").innerHTML =
-    `Times from the ${data.season} schedule. ~ = estimated, not published.<br>` +
+    `Times from the ${scheduleYears} schedule. ~ = estimated, not published.<br>` +
     `Flags cover today and tomorrow only. Cancellations aren't detected.` +
     `<span class="ver">${VERSION}</span>`;
 
