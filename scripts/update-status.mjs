@@ -312,35 +312,50 @@ function titleNear(text, from, to) {
   return t.replace(/[\s\u2013\u2014-]+$/, "").slice(0, 120).trim();
 }
 
-async function fetchOfficial(tracks, year) {
+/**
+ * MyRacePass splits schedules by year, and each page only answers for its own
+ * year. The forecast window reaches 15 days ahead, so from Dec 17 on it spans
+ * two seasons: read every year the window touches, not just today's.
+ */
+async function fetchOfficial(tracks, years) {
   const out = { status: {}, titles: {}, times: {}, dates: {} };
   for (const [code, t] of Object.entries(tracks)) {
     if (!t.mrp) continue;
-    const url = `https://www.myracepass.com/tracks/${t.mrp}/schedule?year=${year}`;
-    try {
-      const res = await fetch(url, {
-        headers: { "User-Agent": "DirtCheck/1.0 (personal race schedule tool)" },
-      });
-      if (!res.ok) { console.error(`  ${code}: MRP ${res.status}`); continue; }
-      const html = await res.text();
-      const found = parseSchedule(html, year);
-      for (const [date, status] of Object.entries(found.status))
-        out.status[`${date}|${code}`] = status;
-      for (const [date, title] of Object.entries(found.titles))
-        out.titles[`${date}|${code}`] = title;
-      out.dates[code] = Object.keys(found.titles);
+    out.dates[code] = [];
+    for (const year of years) {
+      const url = `https://www.myracepass.com/tracks/${t.mrp}/schedule?year=${year}`;
+      try {
+        const res = await fetch(url, {
+          headers: { "User-Agent": "DirtCheck/1.0 (personal race schedule tool)" },
+        });
+        if (!res.ok) { console.error(`  ${code} ${year}: MRP ${res.status}`); continue; }
+        const html = await res.text();
+        const found = parseSchedule(html, year);
+        for (const [date, status] of Object.entries(found.status))
+          out.status[`${date}|${code}`] = status;
+        for (const [date, title] of Object.entries(found.titles))
+          out.titles[`${date}|${code}`] = title;
+        out.dates[code].push(...Object.keys(found.titles));
 
-      const next = parseNextEventTimes(html, year);
-      if (next) out.times[`${next.date}|${code}`] = next.times;
+        const next = parseNextEventTimes(html, year);
+        if (next) out.times[`${next.date}|${code}`] = next.times;
 
-      console.log(`  ${code}: ${Object.keys(found.status).length} statuses, ` +
-                  `${out.dates[code].length} dates` +
-                  (next ? `, times for ${next.date}` : ", no published times"));
-    } catch (err) {
-      console.error(`  ${code}: ${err.message}`);
+        console.log(`  ${code} ${year}: ${Object.keys(found.status).length} statuses, ` +
+                    `${Object.keys(found.titles).length} dates` +
+                    (next ? `, times for ${next.date}` : ", no published times"));
+      } catch (err) {
+        console.error(`  ${code} ${year}: ${err.message}`);
+      }
+      await new Promise((r) => setTimeout(r, 800));   // be polite
     }
-    await new Promise((r) => setTimeout(r, 800));   // be polite
   }
+  return out;
+}
+
+/** Every calendar year an inclusive ISO date range touches. */
+function yearsBetween(from, to) {
+  const out = [];
+  for (let y = Number(from.slice(0, 4)); y <= Number(to.slice(0, 4)); y++) out.push(y);
   return out;
 }
 
@@ -396,7 +411,7 @@ try {
 
 // The promoter's own word, where we can get it.
 console.log("Checking MyRacePass...");
-const mrp = await fetchOfficial(data.tracks, Number(today.slice(0, 4)));
+const mrp = await fetchOfficial(data.tracks, yearsBetween(today, horizon));
 const official = mrp.status;
 
 // Dates MyRacePass lists that our schedule doesn't have — rescheduled races,
