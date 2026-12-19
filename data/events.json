@@ -1,5 +1,5 @@
 {
-  "season": 2026,
+  "season": 2027,
   "home": "Schenectady, NY",
   "tracks": {
     "AS": {
@@ -54,13 +54,11 @@
       "times": {
         "pits": "10:00",
         "gates": "11:00",
-        "hotlaps": "18:00",
         "race": "13:00"
       },
       "timeSource": {
         "pits": "published",
         "gates": "published",
-        "hotlaps": "estimated",
         "race": "published"
       }
     },
@@ -1120,7 +1118,8 @@
         "gates": "published",
         "hotlaps": "estimated",
         "race": "published"
-      }
+      },
+      "result": "rainout"
     },
     {
       "date": "2026-08-08",
@@ -1505,6 +1504,262 @@
         "hotlaps": "estimated",
         "race": "estimated"
       }
+    },
+    {
+      "date": "2027-01-01",
+      "track": "FON",
+      "title": "Chill Factor Enduro",
+      "type": "race",
+      "times": {
+        "pits": "10:00",
+        "gates": "11:00",
+        "race": "13:00"
+      },
+      "timeSource": {
+        "pits": "published",
+        "gates": "published",
+        "race": "published"
+      }
+    },
+    {
+      "date": "2027-03-19",
+      "track": "FON",
+      "title": "Fonda Speedway Racecar Show — ViaPort Rotterdam",
+      "type": "offtrack",
+      "times": {},
+      "timeSource": {}
+    },
+    {
+      "date": "2027-03-20",
+      "track": "FON",
+      "title": "Fonda Speedway Racecar Show — ViaPort Rotterdam",
+      "type": "offtrack",
+      "times": {},
+      "timeSource": {}
+    },
+    {
+      "date": "2027-03-21",
+      "track": "FON",
+      "title": "Fonda Speedway Racecar Show — ViaPort Rotterdam",
+      "type": "offtrack",
+      "times": {},
+      "timeSource": {}
+    },
+    {
+      "date": "2027-04-10",
+      "track": "FON",
+      "title": "Open practice",
+      "type": "practice",
+      "times": {},
+      "timeSource": {}
+    },
+    {
+      "date": "2027-04-17",
+      "track": "FON",
+      "title": "River Rage Series 358-Modified opener",
+      "type": "race",
+      "times": {},
+      "timeSource": {}
+    },
+    {
+      "date": "2027-04-24",
+      "track": "FON",
+      "title": "Jumpin' Jack Johnson Remembered",
+      "type": "race",
+      "times": {},
+      "timeSource": {}
+    },
+    {
+      "date": "2027-05-01",
+      "track": "FON",
+      "title": "Clapper's Glass Bar Night — 358-Modified River Rage race no. 2, all divisions",
+      "type": "race",
+      "times": {},
+      "timeSource": {}
+    },
+    {
+      "date": "2027-05-08",
+      "track": "FON",
+      "title": "Double Down Modified Twin 20s",
+      "type": "race",
+      "times": {},
+      "timeSource": {}
+    },
+    {
+      "date": "2027-05-15",
+      "track": "FON",
+      "title": "CRSA Sprint Cars",
+      "type": "race",
+      "times": {},
+      "timeSource": {}
+    },
+    {
+      "date": "2027-05-22",
+      "track": "FON",
+      "title": "Dick Hicks Memorial — 358-Modified River Rage race no. 3",
+      "type": "race",
+      "times": {},
+      "timeSource": {}
+    },
+    {
+      "date": "2027-05-29",
+      "track": "FON",
+      "title": "$10 admission — James Oare Memorial Limited Sportsman",
+      "type": "race",
+      "times": {},
+      "timeSource": {}
+    },
+    {
+      "date": "2027-06-05",
+      "track": "FON",
+      "title": "Metro Ford Dollar Night — $1 admission, Enduro",
+      "type": "race",
+      "times": {},
+      "timeSource": {}
+    },
+    {
+      "date": "2027-06-12",
+      "track": "FON",
+      "title": "358-Modified River Rage race no. 4, all divisions — NYSSCA awards",
+      "type": "race",
+      "times": {},
+      "timeSource": {}
+    },
+    {
+      "date": "2027-06-19",
+      "track": "FON",
+      "title": "Todd Cipperly Agency Legends Night — Modifieds $3,076 to win, Vintage",
+      "type": "race",
+      "times": {},
+      "timeSource": {}
+    },
+    {
+      "date": "2027-06-26",
+      "track": "FON",
+      "title": "Palmer's Service Center Fan Appreciation Night — $5 admission",
+      "type": "race",
+      "times": {},
+      "timeSource": {}
+    },
+    {
+      "date": "2027-06-30",
+      "track": "FON",
+      "title": "Firecracker 50 — fireworks",
+      "type": "race",
+      "times": {},
+      "timeSource": {}
+    },
+    {
+      "date": "2027-07-03",
+      "track": "FON",
+      "title": "No racing — July 4th weekend",
+      "type": "dark",
+      "times": {},
+      "timeSource": {}
+    },
+    {
+      "date": "2027-07-10",
+      "track": "FON",
+      "title": "Bill Ag Memorial — Modified elimination races",
+      "type": "race",
+      "times": {},
+      "timeSource": {}
+    },
+    {
+      "date": "2027-07-17",
+      "track": "FON",
+      "title": "ESS 360 Sprint Cars",
+      "type": "race",
+      "times": {},
+      "timeSource": {}
+    },
+    {
+      "date": "2027-07-24",
+      "track": "FON",
+      "title": "Cobleskill Collision Night — Pro Stock Hondo Classic, BOBCO Dash",
+      "type": "race",
+      "times": {},
+      "timeSource": {}
+    },
+    {
+      "date": "2027-07-31",
+      "track": "FON",
+      "title": "AIM Autism / One Zee Tees Autism Awareness Night",
+      "type": "race",
+      "times": {},
+      "timeSource": {}
+    },
+    {
+      "date": "2027-08-07",
+      "track": "FON",
+      "title": "Fonda-LV Challenge — 358-Mod River Rage",
+      "type": "race",
+      "times": {},
+      "timeSource": {}
+    },
+    {
+      "date": "2027-08-14",
+      "track": "FON",
+      "title": "Championship Night",
+      "type": "race",
+      "times": {},
+      "timeSource": {}
+    },
+    {
+      "date": "2027-09-16",
+      "track": "FON",
+      "title": "Fonda 200 weekend — 358-Modified River Rage race no. 6",
+      "type": "race",
+      "times": {},
+      "timeSource": {}
+    },
+    {
+      "date": "2027-09-17",
+      "track": "FON",
+      "title": "Fonda 200 weekend — qualifying night",
+      "type": "race",
+      "times": {},
+      "timeSource": {}
+    },
+    {
+      "date": "2027-09-18",
+      "track": "FON",
+      "title": "THE FONDA 200 / Championship Saturday",
+      "type": "race",
+      "times": {},
+      "timeSource": {}
+    },
+    {
+      "date": "2027-09-19",
+      "track": "FON",
+      "title": "Fonda 200 rain date (2027 awards banquet also listed)",
+      "type": "raindate",
+      "times": {},
+      "timeSource": {}
+    },
+    {
+      "date": "2027-09-24",
+      "track": "FON",
+      "title": "6th Annual Upstate Chevy Dealers Pro Stock Autism Acceptance Race",
+      "type": "race",
+      "times": {},
+      "timeSource": {}
+    },
+    {
+      "date": "2027-09-25",
+      "track": "LV",
+      "title": "Mr. DIRT Track USA — Super DIRTcar Series",
+      "type": "race",
+      "times": {},
+      "timeSource": {}
+    },
+    {
+      "date": "2027-10-02",
+      "track": "FON",
+      "title": "Versus Monster Trucks",
+      "type": "race",
+      "times": {},
+      "timeSource": {}
     }
   ]
 }

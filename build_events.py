@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Builds data/events.json from the 2026 schedule.
+Builds data/events.json from the published track schedules.
 
 Every time field carries a source: "published" (came off the schedule) or
 "estimated" (derived from the track's standard pattern). The app shows
@@ -15,6 +15,7 @@ import json
 # working estimate until Dave confirms at the gate.
 TRACKS = {
     "AS": {
+        "mrp": 3084,
         "name": "Albany-Saratoga Speedway",
         "short": "Albany-Saratoga",
         "lat": 42.98794, "lon": -73.78403,
@@ -22,6 +23,7 @@ TRACKS = {
         "published": ["pits", "gates", "race"],
     },
     "LV": {
+        "mrp": 1837,
         "name": "Lebanon Valley Speedway",
         "short": "Lebanon Valley",
         "lat": 42.49054, "lon": -73.48698,
@@ -29,6 +31,7 @@ TRACKS = {
         "published": ["pits", "gates", "hotlaps", "race"],
     },
     "FON": {
+        "mrp": 1549,
         "name": "Fonda Speedway",
         "short": "Fonda",
         "lat": 42.95252, "lon": -74.36631,
@@ -146,7 +149,79 @@ R = [
     ("2026-09-26", "AS", "Malta Massive Weekend — finale", "race", {}),
 
     ("2026-10-10", "FON", "Versus Monster Trucks Epicenter", "race", {}),
+
+    # ---- 2027 ----------------------------------------------------------
+    # Only dates confirmed by the track or series. Every 2027 entry is
+    # published-times-only (see PUBLISHED_ONLY_FROM): unpublished fields stay
+    # blank instead of inheriting a 2026 default, and the worker fills them in
+    # from MyRacePass's "Next Event" block as each date comes up.
+    #
+    # Fonda: first-look schedule as posted on the track's MyRacePass page,
+    # https://www.myracepass.com/tracks/1549/schedule?year=2027 (checked
+    # 2026-12-14). Times for the Enduro from
+    # https://myracenews.com/2026/11/chill-factor-enduro-opens-fonda-speedway-season-jan-1-2027/
+    # and the same MRP page; no hot-laps time is published.
+    ("2027-01-01", "FON", "Chill Factor Enduro", "race",
+     {"pits": "10:00", "gates": "11:00", "race": "13:00"}),
+
+    ("2027-03-19", "FON", "Fonda Speedway Racecar Show — ViaPort Rotterdam", "offtrack", {}),
+    ("2027-03-20", "FON", "Fonda Speedway Racecar Show — ViaPort Rotterdam", "offtrack", {}),
+    ("2027-03-21", "FON", "Fonda Speedway Racecar Show — ViaPort Rotterdam", "offtrack", {}),
+
+    ("2027-04-10", "FON", "Open practice", "practice", {}),
+    ("2027-04-17", "FON", "River Rage Series 358-Modified opener", "race", {}),
+    ("2027-04-24", "FON", "Jumpin' Jack Johnson Remembered", "race", {}),
+
+    ("2027-05-01", "FON", "Clapper's Glass Bar Night — 358-Modified River Rage race no. 2, all divisions", "race", {}),
+    ("2027-05-08", "FON", "Double Down Modified Twin 20s", "race", {}),
+    ("2027-05-15", "FON", "CRSA Sprint Cars", "race", {}),
+    ("2027-05-22", "FON", "Dick Hicks Memorial — 358-Modified River Rage race no. 3", "race", {}),
+    ("2027-05-29", "FON", "$10 admission — James Oare Memorial Limited Sportsman", "race", {}),
+
+    ("2027-06-05", "FON", "Metro Ford Dollar Night — $1 admission, Enduro", "race", {}),
+    ("2027-06-12", "FON", "358-Modified River Rage race no. 4, all divisions — NYSSCA awards", "race", {}),
+    ("2027-06-19", "FON", "Todd Cipperly Agency Legends Night — Modifieds $3,076 to win, Vintage", "race", {}),
+    ("2027-06-26", "FON", "Palmer's Service Center Fan Appreciation Night — $5 admission", "race", {}),
+    # Also on the STSS combined schedule:
+    # https://dirtracing.com/new-era-begins-short-track-super-series-sets-combined-2027-schedule-95000-plus-point-fund/
+    ("2027-06-30", "FON", "Firecracker 50 — fireworks", "race", {}),
+
+    ("2027-07-03", "FON", "No racing — July 4th weekend", "dark", {}),
+    ("2027-07-10", "FON", "Bill Ag Memorial — Modified elimination races", "race", {}),
+    ("2027-07-17", "FON", "ESS 360 Sprint Cars", "race", {}),
+    ("2027-07-24", "FON", "Cobleskill Collision Night — Pro Stock Hondo Classic, BOBCO Dash", "race", {}),
+    ("2027-07-31", "FON", "AIM Autism / One Zee Tees Autism Awareness Night", "race", {}),
+
+    ("2027-08-07", "FON", "Fonda-LV Challenge — 358-Mod River Rage", "race", {}),
+    ("2027-08-14", "FON", "Championship Night", "race", {}),
+
+    # Fonda 200 weekend, Sept 16–18, rain date Sept 19 (STSS release above).
+    # Day titles are the track's own from MRP; nothing beyond them is assumed.
+    # MRP also lists the 2027 awards banquet on Sept 19, the same day as the
+    # rain date; one entry per date|track, so both go in its title.
+    ("2027-09-16", "FON", "Fonda 200 weekend — 358-Modified River Rage race no. 6", "race", {}),
+    ("2027-09-17", "FON", "Fonda 200 weekend — qualifying night", "race", {}),
+    ("2027-09-18", "FON", "THE FONDA 200 / Championship Saturday", "race", {}),
+    ("2027-09-19", "FON", "Fonda 200 rain date (2027 awards banquet also listed)", "raindate", {}),
+    ("2027-09-24", "FON", "6th Annual Upstate Chevy Dealers Pro Stock Autism Acceptance Race", "race", {}),
+    ("2027-10-02", "FON", "Versus Monster Trucks", "race", {}),
+
+    # Lebanon Valley: Super DIRTcar Series event page,
+    # https://superdirtcarseries.com/schedule/event-info/?event=4557061
+    # No times published. King of the Valley left out: the STSS release says
+    # Aug 3, AARN (Dec 8) says July 20, and LV hasn't posted 2027 yet.
+    ("2027-09-25", "LV", "Mr. DIRT Track USA — Super DIRTcar Series", "race", {}),
+
+    # Albany-Saratoga: nothing published for 2027 on the track site or its
+    # MRP page as of 2026-12-14. No weekly Fridays carried over.
 ]
+
+# Special events with a published schedule that should not inherit track defaults.
+PUBLISHED_TIMES_ONLY = {("2026-01-01", "FON"), ("2027-01-01", "FON")}
+
+# From this date on, nothing inherits a track default. The 2026 patterns are
+# last year's; 2027 shows only what the track has published.
+PUBLISHED_ONLY_FROM = "2027-01-01"
 
 FIELDS = ["pits", "gates", "hotlaps", "race"]
 
@@ -168,8 +243,9 @@ def build():
                 if f in override:
                     times[f] = override[f]
                     source[f] = "published"
-                elif kind == "practice":
-                    continue  # practice nights get no defaults; too variable
+                elif (kind == "practice" or (date, code) in PUBLISHED_TIMES_ONLY
+                      or date >= PUBLISHED_ONLY_FROM):
+                    continue
                 else:
                     times[f] = t["defaults"][f]
                     source[f] = "published" if f in t["published"] else "estimated"
@@ -188,13 +264,14 @@ def build():
 
     out.sort(key=lambda e: (e["date"], e["track"]))
     return {
-        "season": 2026,
+        "season": int(out[-1]["date"][:4]),   # latest year on the schedule
         "home": "Schenectady, NY",
         "tracks": {
             k: {
                 "name": v["name"],
                 "short": v["short"],
                 "lat": v["lat"], "lon": v["lon"],
+                "mrp": v["mrp"],
                 "defaults": v["defaults"],
                 "publishesHotLaps": "hotlaps" in v["published"],
             } for k, v in TRACKS.items()
