@@ -206,10 +206,15 @@ R = [
     ("2027-09-24", "FON", "6th Annual Upstate Chevy Dealers Pro Stock Autism Acceptance Race", "race", {}),
     ("2027-10-02", "FON", "Versus Monster Trucks", "race", {}),
 
-    # Lebanon Valley: Super DIRTcar Series event page,
+    # Lebanon Valley. LV hasn't posted its own 2027 calendar yet.
+    # King of the Valley: the Short Track Super Series' live schedule,
+    # https://www.myracepass.com/series/1996/schedule?year=2027 (checked
+    # 2026-12-22), lists Tuesday, July 20, matching AARN (Dec 8). The series'
+    # original release had Aug 3; the live schedule is the later word.
+    ("2027-07-20", "LV", "King of the Valley — Short Track Super Series", "race", {}),
+    # Super DIRTcar Series event page and its Dec 7 schedule release,
     # https://superdirtcarseries.com/schedule/event-info/?event=4557061
-    # No times published. King of the Valley left out: the STSS release says
-    # Aug 3, AARN (Dec 8) says July 20, and LV hasn't posted 2027 yet.
+    # No times published.
     ("2027-09-25", "LV", "Mr. DIRT Track USA — Super DIRTcar Series", "race", {}),
 
     # Albany-Saratoga: nothing published for 2027 on the track site or its
