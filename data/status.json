@@ -1,5 +1,19 @@
 {
-  "generated": "2026-12-23T23:39:48.796Z",
-  "today": "2026-12-23",
-  "events": {}
+  "generated": "2026-12-24T18:31:23.102Z",
+  "today": "2026-12-24",
+  "official": {},
+  "discovered": {},
+  "published": {},
+  "events": {
+    "2027-01-01|FON": {
+      "flag": null,
+      "why": null,
+      "official": null,
+      "prob": 4,
+      "trend": [
+        4
+      ],
+      "direction": "flat"
+    }
+  }
 }
