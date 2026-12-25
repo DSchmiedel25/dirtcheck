@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-24T23:21:08.932Z",
-  "today": "2026-12-24",
+  "generated": "2026-12-25T18:32:47.068Z",
+  "today": "2026-12-25",
   "official": {
     "2026-04-10|AS": "ran",
     "2026-04-17|AS": "ran",
@@ -89,14 +89,16 @@
       "race": "13:00"
     }
   },
+  "officialUnavailable": {},
   "events": {
     "2027-01-01|FON": {
       "flag": null,
       "why": null,
       "official": null,
-      "prob": 6,
+      "prob": 3,
       "trend": [
-        6
+        6,
+        3
       ],
       "direction": "flat"
     }
