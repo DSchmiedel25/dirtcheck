@@ -1519,7 +1519,8 @@
         "pits": "published",
         "gates": "published",
         "race": "published"
-      }
+      },
+      "runsInWeather": true
     },
     {
       "date": "2027-03-19",

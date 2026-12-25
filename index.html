@@ -224,7 +224,7 @@ function card(ev, tracks, st, wx, today){
   //   4. what the forecast expects
   const CALLED = { rainout:"Rained out", cancelled:"Cancelled", postponed:"Postponed" };
   const said = st && st.official;
-  const washed = !ev.result && !said && past && wx && wx.during >= WASHOUT_IN;
+  const washed = !ev.result && !said && past && wx && wx.during >= WASHOUT_IN && !ev.runsInWeather;
 
   if (ev.type === "dark")           { cls = "is-none"; label = "Dark"; }
   else if (ev.result)               { cls = "is-red is-done"; label = CALLED[ev.result] || ev.result; }
@@ -482,7 +482,10 @@ function classify(wx){
 
 function quipFor(ev, wx){
   if(!wx) return "";
-  const q = QUIPS[classify(wx)];
+  let kind = classify(wx);
+  // A winter event expects snow; don't joke about a couch night.
+  if (ev.runsInWeather && (kind === "rain" || kind === "showers")) kind = "chilly";
+  const q = QUIPS[kind];
   const line = q.lines[Math.floor(Math.random() * q.lines.length)];
   return `<span class="qi">${q.icon}</span><span class="ql">${q.label}</span>` +
          `<span class="qt">${line}</span>`;
@@ -508,10 +511,14 @@ function readWeather(ev, map){
 
   const range = temps(map, ev.date, toMin(t.race));
 
+  // A winter event runs in the weather: keep the numbers, drop the warning.
+  if (ev.runsInWeather) reasons.length = 0;
+
   return {
     hi: range.hi, lo: range.lo,
     flag: reasons.length ? "yellow" : "green",
-    why: reasons.length ? reasons.join(" \u00B7 ")
+    why: ev.runsInWeather ? `Winter event \u00B7 ${during.prob}% chance of precipitation`
+         : reasons.length ? reasons.join(" \u00B7 ")
          : before.rain > 0 ? `${inches(before.rain)} earlier, but clear once you're there`
          : "Dry all day, clear through the feature",
     prob: during.prob, before: before.rain, during: during.rain, temp: during.temp,

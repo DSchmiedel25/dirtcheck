@@ -25,8 +25,8 @@ globalThis.fetch = async (url) => {
     const d0 = new RealDate(today + "T00:00:00Z");
     for (let h = -24; h < 24 * 16; h++) {
       time.push(new RealDate(d0.getTime() + h * 3600e3).toISOString().slice(0, 16));
-      precipitation.push(0);
-      precipitation_probability.push(10);
+      precipitation.push(Number(process.env.WX_PRECIP_IN || 0));
+      precipitation_probability.push(Number(process.env.WX_PROB || 10));
     }
     const one = { hourly: { time, precipitation, precipitation_probability } };
     return Response.json(Array.from({ length: n }, () => one));
