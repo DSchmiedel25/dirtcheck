@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-25T18:32:47.068Z",
+  "generated": "2026-12-25T22:27:12.288Z",
   "today": "2026-12-25",
   "official": {
     "2026-04-10|AS": "ran",
@@ -95,10 +95,10 @@
       "flag": null,
       "why": null,
       "official": null,
-      "prob": 3,
+      "prob": 4,
       "trend": [
         6,
-        3
+        4
       ],
       "direction": "flat"
     }
