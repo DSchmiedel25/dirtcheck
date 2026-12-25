@@ -224,6 +224,13 @@ R = [
 # Special events with a published schedule that should not inherit track defaults.
 PUBLISHED_TIMES_ONLY = {("2026-01-01", "FON"), ("2027-01-01", "FON")}
 
+# Events that go ahead in winter weather. The forecast still shows, but rain
+# or snow doesn't raise a yellow flag or a "washed out" guess. A cancellation
+# the track posts, or one entered by hand, still wins. Dave, Dec 25: "It's new
+# years, so they expected snow anyway." Fonda hasn't said "rain or shine", so
+# the card doesn't either.
+RUNS_IN_WEATHER = {("2027-01-01", "FON")}
+
 # From this date on, nothing inherits a track default. The 2026 patterns are
 # last year's; 2027 shows only what the track has published.
 PUBLISHED_ONLY_FROM = "2027-01-01"
@@ -262,6 +269,8 @@ def build():
             "times": times,
             "timeSource": source,
         }
+        if (date, code) in RUNS_IN_WEATHER:
+            entry["runsInWeather"] = True
         result = RESULTS.get(f"{date}|{code}")
         if result:
             entry["result"] = result

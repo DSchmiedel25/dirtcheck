@@ -136,6 +136,13 @@ function assess(event, tracks, byHour) {
     reasons.push(`${during.prob}%${peak}`);
   }
 
+  // A winter event runs in the weather, so precipitation is a reading, not
+  // a warning. Only the track calling it off changes that.
+  if (event.runsInWeather) {
+    return { flag: "green", why: `Winter event · ${during.prob}% chance of precipitation`,
+             prob: during.prob, antecedentMm: before.mm };
+  }
+
   const flag = reasons.length ? "yellow" : "green";
   const why = reasons.length
     ? reasons.join(" · ")

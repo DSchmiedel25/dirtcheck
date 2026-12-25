@@ -16,7 +16,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const ENDURO = "2027-01-01|FON";
 
-function run(fakeNow, pages = {}, { mrpStatus = "", prev = { events: {} } } = {}) {
+function run(fakeNow, pages = {}, { mrpStatus = "", prev = { events: {} }, wet = false } = {}) {
   const dir = mkdtempSync(join(tmpdir(), "dirtcheck-"));
   mkdirSync(join(dir, "data"));
   for (const f of ["events.json", "trend.json"]) cpSync(join(ROOT, "data", f), join(dir, "data", f));
@@ -28,7 +28,8 @@ function run(fakeNow, pages = {}, { mrpStatus = "", prev = { events: {} } } = {}
     { cwd: dir, encoding: "utf8",
       env: { ...process.env, FAKE_NOW: fakeNow, MRP_PAGES: JSON.stringify(pages),
              FETCH_LOG: fetchLog, NTFY_TOPIC: "", SUMMARY: "false",
-             MRP_HTTP_STATUS: mrpStatus } });
+             MRP_HTTP_STATUS: mrpStatus,
+             WX_PROB: wet ? "90" : "", WX_PRECIP_IN: wet ? "0.1" : "" } });
   return {
     out,
     status: JSON.parse(readFileSync(join(dir, "data", "status.json"), "utf8")),
@@ -101,4 +102,27 @@ test("a MyRacePass CAPTCHA (405) is reported, not hidden", () => {
 test("a readable MyRacePass page leaves nothing marked unavailable", () => {
   const { status } = run("2026-12-31T15:00:00Z", { "1549|2027": FONDA_2027 });
   assert.deepEqual(status.officialUnavailable, {});
+});
+
+test("snow or rain doesn't flag the winter Enduro yellow", () => {
+  const prev = { events: { [ENDURO]: { flag: "green" } } };
+  const { status, out } = run("2026-12-31T15:00:00Z", {}, { wet: true, prev });
+  const e = status.events[ENDURO];
+  assert.equal(e.flag, "green");
+  assert.equal(e.prob, 90);                       // the forecast is still there
+  assert.match(e.why, /^Winter event · 90% chance of precipitation$/);
+  assert.doesNotMatch(out, /YELLOW/);
+});
+
+test("the same weather still flags an ordinary race yellow", () => {
+  // 2026 Firecracker 50 (Jul 1), which carries track default times.
+  const { status } = run("2026-06-30T15:00:00Z", {}, { wet: true });
+  assert.equal(status.events["2026-07-01|FON"].flag, "yellow");
+});
+
+test("a rainout the track posts for the Enduro still alerts", () => {
+  const page = FONDA_2027.replace("Postponed", "Rain Out");
+  const { status, out } = run("2026-12-31T15:00:00Z", { "1549|2027": page }, { wet: true });
+  assert.equal(status.events[ENDURO].official, "rainout");
+  assert.match(out, /would notify: Fonda: RAINOUT/);
 });
