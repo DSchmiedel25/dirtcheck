@@ -318,7 +318,10 @@ function titleNear(text, from, to) {
  * two seasons: read every year the window touches, not just today's.
  */
 async function fetchOfficial(tracks, years) {
-  const out = { status: {}, titles: {}, times: {}, dates: {} };
+  // unavailable: tracks whose page couldn't be read for some year, with why.
+  // MyRacePass answers automated requests with an AWS WAF CAPTCHA (HTTP 405)
+  // at times; that's a deliberate block, so it's reported, not worked around.
+  const out = { status: {}, titles: {}, times: {}, dates: {}, unavailable: {} };
   for (const [code, t] of Object.entries(tracks)) {
     if (!t.mrp) continue;
     out.dates[code] = [];
@@ -328,7 +331,13 @@ async function fetchOfficial(tracks, years) {
         const res = await fetch(url, {
           headers: { "User-Agent": "DirtCheck/1.0 (personal race schedule tool)" },
         });
-        if (!res.ok) { console.error(`  ${code} ${year}: MRP ${res.status}`); continue; }
+        if (!res.ok) {
+          console.error(`  ${code} ${year}: MRP ${res.status}`);
+          out.unavailable[code] = res.status === 405
+            ? "MyRacePass asked for a CAPTCHA (HTTP 405)"
+            : `MyRacePass HTTP ${res.status}`;
+          continue;
+        }
         const html = await res.text();
         const found = parseSchedule(html, year);
         for (const [date, status] of Object.entries(found.status))
@@ -345,6 +354,7 @@ async function fetchOfficial(tracks, years) {
                     (next ? `, times for ${next.date}` : ", no published times"));
       } catch (err) {
         console.error(`  ${code} ${year}: ${err.message}`);
+        out.unavailable[code] = `MyRacePass unreachable: ${err.message}`;
       }
       await new Promise((r) => setTimeout(r, 800));   // be polite
     }
@@ -437,6 +447,7 @@ if (Object.keys(published).length)
 const status = {
   generated: new Date().toISOString(), today,
   official, discovered, published,
+  officialUnavailable: mrp.unavailable,
   events: {},
 };
 const alerts = [];
@@ -483,6 +494,20 @@ for (const e of upcoming) {
     });
   }
 
+  // If the track's page couldn't be read, a posted rainout can't reach us.
+  // Say so once per track while it lasts, for anything today or tomorrow.
+  const down = mrp.unavailable[e.track];
+  if (near && down && !prev.officialUnavailable?.[e.track]
+      && !alerts.some((a) => a.track === e.track && a.down)) {
+    const name = data.tracks[e.track].short;
+    alerts.push({
+      track: e.track, down: true,
+      title: `${name}: track status unavailable`,
+      body: `${e.title}\n${down}. A rainout posted by the track won't show up ` +
+            `automatically. Check the track's page, or mark it in admin.`,
+    });
+  }
+
   // Notify only on a change, and only for near events.
   const was = prev.events?.[k]?.flag ?? null;
   const called = ["rainout", "cancelled", "postponed"].includes(said);
@@ -518,9 +543,10 @@ if (SUMMARY) {
       const when = t.hotlaps ? ` (hot laps ${pretty(t.hotlaps)})` : "";
       if (s && ["rainout","cancelled","postponed"].includes(s.official))
         return `${name}: ${s.official.toUpperCase()} \u2014 posted by the track`;
-      if (!s || !s.flag) return `${name}: no reading${when}`;
+      const down = mrp.unavailable[e.track] ? "\nTrack status unavailable \u2014 check the track's page" : "";
+      if (!s || !s.flag) return `${name}: no reading${when}${down}`;
       const live = s.official === "live" ? " \u00b7 racing now" : "";
-      return `${name}: ${s.flag.toUpperCase()}${when}${live}\n${s.why}`;
+      return `${name}: ${s.flag.toUpperCase()}${when}${live}\n${s.why}${down}`;
     });
     const flags = tonight
       .map((e) => status.events[key(e)]?.flag)

@@ -207,6 +207,9 @@ function sparkline(vals){
 const STATE = { green:"Green", yellow:"Yellow", red:"Red" };
 const BADGE = { practice:"Practice", dark:"Dark", raindate:"Rain date", offtrack:"Off track" };
 
+// Tracks whose MyRacePass page the worker couldn't read on its last pass.
+let OFFICIAL_DOWN = {};
+
 function card(ev, tracks, st, wx, today){
   const t = tracks[ev.track], times = ev.times || {}, src = ev.timeSource || {};
   const called = st && ["rainout","cancelled","postponed"].includes(st.official);
@@ -256,6 +259,8 @@ function card(ev, tracks, st, wx, today){
      : CALLED[said] ? `<div class="why">Posted by the track</div>`
      : washed ? `<div class="why">${inches(wx.during)} fell during the show</div>`
      : wxRow && wx.why ? `<div class="why">${wx.why}</div>` : ""}
+    ${live && !past && !ev.result && !said && OFFICIAL_DOWN[ev.track]
+      ? `<div class="why">Track status unavailable \u00B7 check the track's page</div>` : ""}
     ${rows ? `<div class="times">${rows}</div>` : ""}
     ${wxRow}
     ${wxRow ? `<div class="quip">${quipFor(ev, wx)}</div>` : ""}
@@ -593,6 +598,7 @@ function readWeather(ev, map){
 
   const tracks = data.tracks;
   const st = status.events || {};
+  OFFICIAL_DOWN = status.officialUnavailable || {};
   let weather = null;
   try { weather = await fetchWeather(data.tracks); }
   catch(err){ console.warn("weather unavailable:", err.message); }

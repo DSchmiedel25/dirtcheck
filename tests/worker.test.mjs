@@ -16,18 +16,19 @@ import { fileURLToPath } from "node:url";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const ENDURO = "2027-01-01|FON";
 
-function run(fakeNow, pages = {}) {
+function run(fakeNow, pages = {}, { mrpStatus = "", prev = { events: {} } } = {}) {
   const dir = mkdtempSync(join(tmpdir(), "dirtcheck-"));
   mkdirSync(join(dir, "data"));
   for (const f of ["events.json", "trend.json"]) cpSync(join(ROOT, "data", f), join(dir, "data", f));
-  writeFileSync(join(dir, "data", "status.json"), JSON.stringify({ events: {} }));
+  writeFileSync(join(dir, "data", "status.json"), JSON.stringify(prev));
   const fetchLog = join(dir, "fetch.log");
   writeFileSync(fetchLog, "");
   const out = execFileSync(process.execPath,
     ["--import", join(ROOT, "tests", "worker-preload.mjs"), join(ROOT, "scripts", "update-status.mjs")],
     { cwd: dir, encoding: "utf8",
       env: { ...process.env, FAKE_NOW: fakeNow, MRP_PAGES: JSON.stringify(pages),
-             FETCH_LOG: fetchLog, NTFY_TOPIC: "", SUMMARY: "false" } });
+             FETCH_LOG: fetchLog, NTFY_TOPIC: "", SUMMARY: "false",
+             MRP_HTTP_STATUS: mrpStatus } });
   return {
     out,
     status: JSON.parse(readFileSync(join(dir, "data", "status.json"), "utf8")),
@@ -81,4 +82,23 @@ test("only today's year is read when the window stays inside one year", () => {
   const mrp = urls.filter((u) => u.includes("myracepass"));
   assert.equal(mrp.length, 3);
   assert.ok(mrp.every((u) => u.endsWith("year=2027")));
+});
+
+test("a MyRacePass CAPTCHA (405) is reported, not hidden", () => {
+  // Dec 31: the Enduro is tomorrow, so it counts as near.
+  const first = run("2026-12-31T15:00:00Z", {}, { mrpStatus: "405" });
+  assert.match(first.status.officialUnavailable.FON, /CAPTCHA \(HTTP 405\)/);
+  assert.deepEqual(first.status.official, {});
+  assert.equal(first.status.events[ENDURO].official, null);
+  assert.match(first.out, /would notify: Fonda: track status unavailable/);
+
+  // Still blocked an hour later: no second alert.
+  const again = run("2026-12-31T16:00:00Z", {}, { mrpStatus: "405", prev: first.status });
+  assert.ok(again.status.officialUnavailable.FON);
+  assert.doesNotMatch(again.out, /track status unavailable/);
+});
+
+test("a readable MyRacePass page leaves nothing marked unavailable", () => {
+  const { status } = run("2026-12-31T15:00:00Z", { "1549|2027": FONDA_2027 });
+  assert.deepEqual(status.officialUnavailable, {});
 });

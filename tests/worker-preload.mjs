@@ -33,6 +33,9 @@ globalThis.fetch = async (url) => {
   }
   const m = /myracepass\.com\/tracks\/(\d+)\/schedule\?year=(\d{4})/.exec(url);
   if (m) {
+    if (process.env.MRP_HTTP_STATUS)               // e.g. 405, AWS WAF's CAPTCHA
+      return new Response("<title>Let's confirm you are human</title>",
+                          { status: Number(process.env.MRP_HTTP_STATUS) });
     const html = pages[`${m[1]}|${m[2]}`] ?? `<p>No events found for ${m[2]}</p>`;
     return new Response(html, { status: 200 });
   }
