@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-30T19:15:34.487Z",
+  "generated": "2026-12-30T23:14:50.884Z",
   "today": "2026-12-30",
   "official": {
     "2026-04-10|AS": "ran",
@@ -74,27 +74,17 @@
     "2026-08-15|FON": "ran",
     "2026-09-17|FON": "ran",
     "2026-09-18|FON": "ran",
-    "2026-09-19|FON": "ran"
+    "2026-09-19|FON": "ran",
+    "2027-01-01|FON": "postponed"
   },
   "discovered": {},
-  "published": {
-    "2026-01-01|FON": {
-      "pits": "10:00",
-      "gates": "11:00",
-      "race": "13:00"
-    },
-    "2027-01-01|FON": {
-      "pits": "10:00",
-      "gates": "11:00",
-      "race": "13:00"
-    }
-  },
+  "published": {},
   "officialUnavailable": {},
   "events": {
     "2027-01-01|FON": {
       "flag": null,
       "why": null,
-      "official": null,
+      "official": "postponed",
       "prob": 0,
       "trend": [
         4,
