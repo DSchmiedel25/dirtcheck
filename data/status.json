@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-31T19:40:50.880Z",
+  "generated": "2026-12-31T23:07:23.205Z",
   "today": "2026-12-31",
   "official": {
     "2026-04-10|AS": "ran",
@@ -83,16 +83,16 @@
   "events": {
     "2027-01-01|FON": {
       "flag": "green",
-      "why": "Winter event · 6% chance of precipitation",
+      "why": "Winter event · 3% chance of precipitation",
       "official": "postponed",
-      "prob": 6,
+      "prob": 3,
       "trend": [
         5,
         3,
         2,
         2,
         0,
-        6
+        3
       ],
       "direction": "flat"
     }
