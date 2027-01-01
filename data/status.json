@@ -1,6 +1,6 @@
 {
-  "generated": "2027-01-01T00:00:21.362Z",
-  "today": "2026-12-31",
+  "generated": "2027-01-01T19:38:21.271Z",
+  "today": "2027-01-01",
   "official": {},
   "discovered": {},
   "published": {},
@@ -16,11 +16,11 @@
       "official": null,
       "prob": 3,
       "trend": [
-        5,
         3,
         2,
         2,
         0,
+        3,
         3
       ],
       "direction": "flat"
